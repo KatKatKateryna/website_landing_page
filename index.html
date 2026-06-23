@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOZŪLA — Something Precious Is Coming</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  
+  <link rel="stylesheet" href="https://use.typekit.net/zxa0jjh.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #FAF7F2;
+      --gold:    #B8965A;
+      --gold-lt: #D4B07A;
+      --ink:     #1C1A18;
+      --muted:   #7A6E64;
+      --border:  #DDD5C8;
+      --radius:  3px;
+      --max:     520px;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    /* ── decorative top bar ── */
+    .top-bar {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ── main layout ── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    /* ── ornament ── */
+    .ornament {
+      display: block;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 2rem;
+      opacity: 0.85;
+    }
+
+    /* ── wordmark ── */
+    /*
+      Font candidates with thick/thin stroke contrast (if switching from Adobe Fonts):
+        Prata           — Didone, most refined, best for luxury all-caps
+        Gloock          — dramatic contrast, contemporary
+        DM Serif Display — lighter, transitional style
+      All available on Google Fonts. Add to the <link> above and set font-family here.
+    */
+    .wordmark {
+      font-family: pf-marlet-display, sans-serif;
+      font-weight: 100;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    /* ── divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.75rem auto;
+      width: min(260px, 60%);
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── headline ── */
+    .headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 36ch;
+      margin: 0 auto 0.75rem;
+    }
+
+    .subline {
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      max-width: 42ch;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    /* ── card ── */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: clamp(1.75rem, 5vw, 2.75rem) clamp(1.5rem, 5vw, 2.75rem);
+      width: 100%;
+      max-width: var(--max);
+      box-shadow: 0 4px 32px rgba(28,26,24,0.06);
+    }
+
+    .card-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── form ── */
+    .form-group {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+      text-align: left;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .form-group input::placeholder {
+      color: #C0B8B0;
+    }
+
+    .form-group input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184,150,90,0.12);
+    }
+
+    .form-group input.error {
+      border-color: #C0574A;
+      box-shadow: 0 0 0 3px rgba(192,87,74,0.1);
+    }
+
+    .error-msg {
+      font-size: 0.72rem;
+      color: #C0574A;
+      text-align: left;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* ── optional badge ── */
+    .optional {
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: #C0B8B0;
+      margin-left: 0.4rem;
+      font-weight: 300;
+      text-transform: none;
+    }
+
+    /* ── submit button ── */
+    .btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      -webkit-appearance: none;
+    }
+
+    .btn:hover {
+      background: var(--gold-lt);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ── privacy note ── */
+    .privacy {
+      font-size: 0.68rem;
+      color: #C0B8B0;
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+
+    /* ── success state ── */
+    .success {
+      display: none;
+      padding: 1.5rem 0 0.5rem;
+    }
+
+    .success-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 1rem;
+    }
+
+    .success h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .success p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── footer ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--border);
+    }
+
+    /* ── mobile tweaks ── */
+    @media (max-width: 480px) {
+      .card { border-left: none; border-right: none; border-radius: 0; box-shadow: none; }
+      main { padding: 2.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <main>
+
+    <!-- Ornament -->
+    <svg class="ornament" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M24 4 L44 20 L24 44 L4 20 Z" stroke="#B8965A" stroke-width="1.5" fill="none"/>
+      <path d="M24 4 L44 20 L24 28 L4 20 Z" fill="#B8965A" fill-opacity="0.12"/>
+      <path d="M14 20 L24 4 L34 20" stroke="#B8965A" stroke-width="1" fill="none" stroke-opacity="0.5"/>
+    </svg>
+
+    <h1 class="wordmark">ZOZŪLA</h1>
+
+    <div class="divider"><div class="divider-diamond"></div></div>
+
+    <!-- ✏️ Tagline -->
+    <p class="headline">Something precious is coming.</p>
+    <p class="subline">
+      We are crafting a curated collection of fine jewellery.<br>
+      Be the first to know when we open our doors.
+    </p>
+
+    <!-- Card / Form -->
+    <div class="card">
+      <p class="card-label">Notify me at launch</p>
+
+      <!--
+        ╔══════════════════════════════════════════════════════════════╗
+        ║  FORM SETUP — Formspree (free, no server needed)            ║
+        ║                                                              ║
+        ║  1. Go to  https://formspree.io  and create a free account  ║
+        ║  2. Click "New Form", give it a name, copy your form ID     ║
+        ║  3. Replace  YOUR_FORM_ID  below with that ID               ║
+        ║     e.g.  https://formspree.io/f/xpwzknrg                   ║
+        ║  4. Submissions arrive in your Formspree dashboard + email  ║
+        ╚══════════════════════════════════════════════════════════════╝
+      -->
+      <form id="notify-form" novalidate>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+          <p class="error-msg" id="email-error">Please enter a valid email address.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Name <span class="optional">optional</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            autocomplete="given-name"
+          />
+        </div>
+
+        <button type="submit" class="btn" id="submit-btn">Notify Me</button>
+        <!--
+        <p class="privacy">No spam, ever. We will only reach out when the store is live.</p>
+        -->
+      </form>
+
+      <!-- Success message shown after submit -->
+      <div class="success" id="success">
+        <svg class="success-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" stroke="#B8965A" stroke-width="1.5"/>
+          <path d="M12 20.5 L17.5 26 L28 14" stroke="#B8965A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2>You're on the list.</h2>
+        <p>Thank you! We'll send you a note the moment we open.<br>Keep an eye on your inbox.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>© 2026 ZOZŪLA. All rights reserved.</footer>
+
+  <script>
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvzjgwzk';
+
+    const form       = document.getElementById('notify-form');
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('email-error');
+    const submitBtn  = document.getElementById('submit-btn');
+    const success    = document.getElementById('success');
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+    }
+
+    function setError(show) {
+      emailInput.classList.toggle('error', show);
+      emailError.classList.toggle('visible', show);
+    }
+
+    emailInput.addEventListener('input', () => {
+      if (emailInput.value) setError(false);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!isValidEmail(emailInput.value)) {
+        setError(true);
+        emailInput.focus();
+        return;
+      }
+
+      setError(false);
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const data = new FormData(form);
+        const res  = await fetch(FORMSPREE_ENDPOINT, {
+          method:  'POST',
+          body:    data,
+          headers: { Accept: 'application/json' },
+        });
+
+        if (res.ok) {
+          form.style.display    = 'none';
+          success.style.display = 'block';
+        } else {
+          const json = await res.json().catch(() => ({}));
+          const msg  = json.error || 'Something went wrong. Please try again.';
+          submitBtn.disabled    = false;
+          submitBtn.textContent = 'Notify Me';
+          alert(msg);
+        }
+      } catch {
+        submitBtn.disabled    = false;
+        submitBtn.textContent = 'Notify Me';
+        alert('Network error. Please check your connection and try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
